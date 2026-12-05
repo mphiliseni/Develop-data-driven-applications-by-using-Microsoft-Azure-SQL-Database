@@ -122,7 +122,7 @@ On the Networking tab, configure:
 ## Add  replica
 1. Return to the primary database db1.
 2. Open Data management → Replicas.
-3. + Add 
+3. `` +  Add ``
 4. Configure replica as required
 
 | Setting  | Required value  |
