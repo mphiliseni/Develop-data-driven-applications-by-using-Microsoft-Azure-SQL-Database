@@ -102,9 +102,43 @@ On the Networking tab, configure:
 
 ## Enable the system-assigned managed identity
 - On the tab menu, find Security.
-- Look for the option to enable a system-assigned identity.
-- Turn `ON`
+- Change Status to ``ON``.
+- Click ``Apply``.
   
 <img width="999" height="565" alt="igo-NcCdX3FKiG8KGeZhcxW3SoastqYZYp61jyBBeY2uhysszm4UBJnoriGsj80mciTxSUSGHkdFiLk7Esy1QrBc_DtlbQzyxXYXDJyt78hti2uxz3tHqETq7g9sz2yW6giEU6iHL8qvDUKqmt4JS_aywmhS8BgUjbnOeWoa5gI" src="https://github.com/user-attachments/assets/6ff66899-47db-4a9f-9a22-520c15dfca19" />
 
-  
+## Step 4 — Load AdventureWorksLT sample data
+- Go to your Azure SQL Database db1.
+- Open the database Overview page.
+- Find Settings or Configure.
+- Look for Sample data or Load sample data.
+- Select ``Apply`` AdventureWorksLT
+- Start the loading process and wait for it to finish.
+
+<img width="999" height="685" alt="AO8uUY1YmKtz_E1UyP-lc3hIxsxFYC7Oy1_rMmLaGWW60GwkhfCa9CzQU_z3qynFXqE4e9hULs1Muc1znbUcop6gxCCIbSU3FSHTjHw10fMOEfoDX1M-MiqalhWIy-LBwpj6-H63eEjoRgdy2-Vdq_gJynusySCOVhzhLR2UfVJZwjdte5ppMgVQSwkC_fC_" src="https://github.com/user-attachments/assets/f29c9c25-911e-47bf-822b-84c761d92e6e" />
+
+## Step 5 — Configure the secondary server
+
+## Add  replica
+1. Return to the primary database db1.
+2. Open Data management → Replicas.
+3. + Add 
+4. Configure replica as required
+
+| Setting  | Required value  |
+| --- | --- |
+| Database name | `db1` |
+| Server | `server2-67622386` |
+| Region | `West US 2` |
+| Service tier | `Standard` |
+| Compute size| `S0` |
+| Backup redundancy| `LRS` |
+
+## Review and create
+1. Click Review + create.
+2. Check the server name.
+3. Check the region is West US 2.
+4. Check the database is db1.
+5. Click Create.
+
+
