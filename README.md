@@ -99,3 +99,12 @@ On the Networking tab, configure:
 | Add current client IP address | `Yes` |
 
 <img width="741" height="629" alt="2ejqLA2NJ5ORsnn914wIRyZGpzzTVNQO6o2Ml_bhOAaGq4c6KqntnFgURLmbm2MUnxHxR3QAYw4yfpfi-O2hzKG_zZuN2l-wf2gI3eioGGsy11GesBNSSKXHPZINZ5JwbIU42EqE2t7Uo7LgflDCAQqMv5L0pUOjxh-_mP4AjLWhb6WwMup53XeSuXlP_jn7" src="https://github.com/user-attachments/assets/25be588a-c14c-4475-9de3-3a7f4cc62c1d" />
+
+## Enable the system-assigned managed identity
+- On the tab menu, find Security.
+- Look for the option to enable a system-assigned identity.
+- Turn `ON`
+  
+<img width="999" height="565" alt="igo-NcCdX3FKiG8KGeZhcxW3SoastqYZYp61jyBBeY2uhysszm4UBJnoriGsj80mciTxSUSGHkdFiLk7Esy1QrBc_DtlbQzyxXYXDJyt78hti2uxz3tHqETq7g9sz2yW6giEU6iHL8qvDUKqmt4JS_aywmhS8BgUjbnOeWoa5gI" src="https://github.com/user-attachments/assets/6ff66899-47db-4a9f-9a22-520c15dfca19" />
+
+  
