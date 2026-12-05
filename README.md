@@ -4,7 +4,7 @@
 
 Credentials: https://learn.microsoft.com/en-gb/credentials/applied-skills/develop-data-driven-applications-by-using-microsoft-azure-sql-database/
 
-## Instructions 
+## Instructions to develop PoC database 
 
 | Setting | Required value |
 | --- | --- |
@@ -257,3 +257,7 @@ After a successful build:
 7. Click Publish.
 
 <img width="800" height="520" alt="AWrPPViONl8wmwyvanQDikOJx1P654HD8hqa_yvW-2jnxbXwVeoZpcZI895mNQkr_ygeBbcxq2aIWCwGZnmoHmF6KqsSLmKXTJ2giqV5nNlskxg_d0kaj2x2yXhD5ryhtfwDGRAXvlo526Hd0YbEqtxLt74UuFF2FDCn4xW4vkv5tu8QfiVRa3OxWINIBKpg" src="https://github.com/user-attachments/assets/215f6bbb-2658-41e4-9979-1654b4960266" />
+
+
+## Expose data by using an API 
+
