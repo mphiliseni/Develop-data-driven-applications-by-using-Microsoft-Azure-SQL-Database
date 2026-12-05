@@ -88,3 +88,14 @@ Find the Backup storage redundancy section.
 
 Select:
 ``` Locally-redundant backup storage (LRS) ```
+
+## Step 1.5 — Configure networking
+On the Networking tab, configure:
+
+| Setting |  Selection |
+| --- | --- |
+| Connectivity method | `Public endpoint` |
+| Allow Azure services and resources to access this server | `Yes` |
+| Add current client IP address | `Yes` |
+
+<img width="741" height="629" alt="2ejqLA2NJ5ORsnn914wIRyZGpzzTVNQO6o2Ml_bhOAaGq4c6KqntnFgURLmbm2MUnxHxR3QAYw4yfpfi-O2hzKG_zZuN2l-wf2gI3eioGGsy11GesBNSSKXHPZINZ5JwbIU42EqE2t7Uo7LgflDCAQqMv5L0pUOjxh-_mP4AjLWhb6WwMup53XeSuXlP_jn7" src="https://github.com/user-attachments/assets/25be588a-c14c-4475-9de3-3a7f4cc62c1d" />
