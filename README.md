@@ -142,3 +142,112 @@ On the Networking tab, configure:
 5. Click Create.
 
 
+## Step 6 — Create the Azure SQL Database Project in Visual Studio Code
+
+| Setting  | Required value  |
+| --- | --- |
+| Project name | `DatabaseProjectdb1` |
+| Project location | `C:\DatabaseProjectdb1` |
+| Project format | `SDK-style` |
+| Database connection | Azure SQL `db1` |
+| Schema| `SalesLT` |
+| Stored procedure| `usp_ProductCategory` |
+| Deployment target| `db1` |
+
+## Step 6.1 — Open Visual Studio Code
+On your Windows lab machine:
+1. Open Visual Studio Code.
+2. Click the Extensions icon on the left (four squares).
+3. Search for: ``SQL Server (mssql)`` (verify and make sure installed)
+   
+<img width="347" height="355" alt="DGswEShBlYKT2ZQNpnUcencdaz5VN6PSbrjQ1EAPgzr-tXqt-wPfo4DVfNDXfciZwzjD2dtCsJGw0sQxBCHPCFYLEamuSrvqOBbLFIqVJcTYvBVg18IU1J0R3uQc6vNjGJ-uEm32eXkRWkwD0hgi-WV9EgYVREbBWvZTo3ewqPfyrtYwBjDTWhwJWx4dwsfv" src="https://github.com/user-attachments/assets/5f8eb4ec-4c08-468d-a5a4-9166de2a865b" />
+
+
+## Step 6.2 — Connect Visual Studio Code to Azure SQL
+We need to connect to the database you created earlier.
+1. Press Ctrl + Shift + P.
+2. Type:
+MS SQL: Connect
+3. Select MS SQL: Connect.
+4. Choose Add Connection if you don't already have a connection.
+Enter the following:
+
+| Connection setting  |  value  |
+| --- | --- |
+| Server name | `server1-67622386.database.windows.net` |
+| Authentication type | `Microsoft Entra` |
+| Project format | `SDK-style` |
+| Database |  `db1` |
+| Encrypt| `Mandatory` |
+| Trust server certificate| `False` |
+
+<img width="1610" height="860" alt="zjiIfJOjo9G0v9IvEo8tcqoJ_v0Ky9v1NuEl6UhcqF7PTWhvo_dEL7tyEBC_BW5hazwkBXpsPeII0wukUBSDurEUrf8yZpLm1PK7vD2CE0g-ch2UkurE7xYpKoxtkJsz-38_F1CarbH0_nO7-mjZPmiDAls-Elij8YgOvPRtho0" src="https://github.com/user-attachments/assets/4f8ded6d-e8e9-48b0-8717-0ee819f2a554" />
+
+After connecting, open the Connections view and expand your server. You should see the db1 database.
+
+## Step 6.3 — Create the database project from db1
+
+1. Open the Connections view in Visual Studio Code.
+2. Expand server1-67622386.database.windows.net.
+3. Expand Databases.
+4. Find db1.
+5. Right-click db1.
+6. Select Create Project from Database.
+
+A configuration window will appear.
+
+|  Field  |  value  |
+| --- | --- |
+| Project name | `DatabaseProjectdb1` |
+| Project location | `C:\` |
+| Folder structure | `Schema / Object Type` |
+
+7. Click Create.
+8. If asked whether to create an SDK-style project, select ``Yes``.
+
+## Step 6.4 — Create the stored procedure
+Inside your project:
+1. Open the Database Projects view.
+2. Expand DatabaseProjectdb1.
+3. Find the SalesLT schema.
+4. Right-click and create Stored Procedures folder.
+5. add  file: ``usp_ProductCategory.sql``
+6. type the following: SQL Procedure
+
+
+         CREATE PROCEDURE [SalesLT].[usp_ProductCategory]
+         AS
+         BEGIN
+             SET NOCOUNT ON;
+
+             SELECT
+                 p.ProductID,
+                 p.Name AS ProductName,
+                 p.ProductNumber,
+                 pc.Name AS ProductCategory
+             FROM SalesLT.Product AS p
+             INNER JOIN SalesLT.ProductCategory AS pc
+                 ON p.ProductCategoryID = pc.ProductCategoryID;
+         END;
+
+## Step 6.5 — Build the database project
+1. Open Database Projects.
+2. Right-click DatabaseProjectdb1.
+3. Select Build.
+4. Wait for the build process.
+
+
+Expected: ``Build succeeded``.
+
+## Step 6.6 — Publish to Azure SQL
+
+After a successful build:
+1. Right-click DatabaseProjectdb1.
+2. Select Publish.
+3. Choose Azure SQL as the target.
+4. Select your existing connection.
+5. Select database db1.
+6. Review the deployment options.
+7. Click Publish.
+
+<img width="800" height="520" alt="AWrPPViONl8wmwyvanQDikOJx1P654HD8hqa_yvW-2jnxbXwVeoZpcZI895mNQkr_ygeBbcxq2aIWCwGZnmoHmF6KqsSLmKXTJ2giqV5nNlskxg_d0kaj2x2yXhD5ryhtfwDGRAXvlo526Hd0YbEqtxLt74UuFF2FDCn4xW4vkv5tu8QfiVRa3OxWINIBKpg" src="https://github.com/user-attachments/assets/215f6bbb-2658-41e4-9979-1654b4960266" />
