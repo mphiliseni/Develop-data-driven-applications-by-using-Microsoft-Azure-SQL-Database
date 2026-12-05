@@ -1,4 +1,8 @@
-# Develop data-driven applications by using Microsoft Azure SQL Database
+# How to pass Microsoft Applied Skills: Develop data-driven applications by using Microsoft Azure SQL Database
+
+<img width="1058" height="629" alt="Screenshot 2026-12-02 at 22 55 24" src="https://github.com/user-attachments/assets/bd6f5faf-4078-4014-8223-69b3dd1bc516" />
+
+## Instructions 
 
 | Setting | Required value |
 | --- | --- |
