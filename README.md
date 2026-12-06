@@ -260,4 +260,21 @@ After a successful build:
 
 
 ## Expose data by using an API 
-``` coming soon```
+
+## Step 1 – What you need to configure
+1. Initialize a new Data API Builder configuration file.
+2. Add the usp_ProductCategory stored procedure.
+3. Name the API entity ProductCategory.
+4. Connect to Azure SQL Database and retrieve the JSON response.
+
+## Step 2 – Open the VS Code terminal
+1. Open your existing project in VS Code.
+2. Select Terminal → New Terminal.
+3. Make sure the terminal is inside your project folder.
+4. Run:
+
+        dab --version
+
+and Run:
+
+     dab init --database-type mssql --host-mode Development --connection-string "Server=tcp:server1-67622386.database.windows.net,1433;Database=db1;User ID=YOUR_SQL_LOGIN;Password=YOUR_SQL_PASSWORD;Trusted_Connection=False;Encrypt=True;"
