@@ -273,7 +273,7 @@ After a successful build:
 3. Make sure the terminal is inside your project folder.
 4. Run:
 
-        dab --version
+       dab --version
 
 and Run:
 
