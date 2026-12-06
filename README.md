@@ -277,4 +277,43 @@ After a successful build:
 
 and Run:
 
-     dab init --database-type mssql --host-mode Development --connection-string "Server=tcp:server1-67622386.database.windows.net,1433;Database=db1;User ID=YOUR_SQL_LOGIN;Password=YOUR_SQL_PASSWORD;Trusted_Connection=False;Encrypt=True;"
+     dab init --database-type mssql --host-mode Development --connection-string "Server=tcp:server1- 67622386.database.windows.net,1433;Database=db1;User ID=YOUR_SQL_LOGIN;Password=YOUR_SQL_PASSWORD;Trusted_Connection=False;Encrypt=True;"
+
+Replace YOUR_SQL_LOGIN and YOUR_SQL_PASSWORD with your lab credentials.
+
+This creates dab-config.json in your current folder.
+
+## Step 4 – Add the stored procedure
+
+Once your configuration file exists, run:
+        
+        dab add ProductCategory --source dbo.usp_ProductCategory --source.type stored-procedure --permissions "anonymous:execute" --rest.methods GET
+
+
+## Step 6 – Validate your configuration
+
+In the VS Code terminal, execute:          
+          
+          dab validate
+
+##  Step 7 - Open
+``` dab-config.json```
+
+and search for dbo.usp_ProductCategory and updated to SalesLT.usp_ProductCategory
+
+``` Save ``` and Run:
+
+      dab start
+ Wait for the runtime to start successfully.
+
+ ## Step 8 – Test your API
+1. Open Microsoft Edge or Chrome.
+2. Enter this URL:
+   ``` http://localhost:5000/api/ProductCategory```
+
+## Step 9 – Save the JSON file
+Once the API returns the JSON response:
+1. Press Ctrl + S in your browser.
+2. Choose your Downloads folder.
+3. Set the filename to:
+   ``` ProductCategory.json ```
