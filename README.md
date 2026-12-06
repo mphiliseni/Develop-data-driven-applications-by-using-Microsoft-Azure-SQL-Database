@@ -299,11 +299,12 @@ In the VS Code terminal, execute:
 ##  Step 7 - Open
 ``` dab-config.json```
 
-and search for dbo.usp_ProductCategory and updated to SalesLT.usp_ProductCategory
+and search for ``dbo.usp_ProductCategory `` and updated to ``SalesLT.usp_ProductCategory``
 
 ``` Save ``` and Run:
-
+      
       dab start
+      
  Wait for the runtime to start successfully.
 
  ## Step 8 – Test your API
