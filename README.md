@@ -318,3 +318,6 @@ Once the API returns the JSON response:
 3. Set the filename to:
    ``` ProductCategory.json ```
 Save to `` download `` folder 
+
+## Import data by using an external REST endpoint
+`` coming soon ``
