@@ -317,3 +317,4 @@ Once the API returns the JSON response:
 2. Choose your Downloads folder.
 3. Set the filename to:
    ``` ProductCategory.json ```
+Save to `` download `` folder 
