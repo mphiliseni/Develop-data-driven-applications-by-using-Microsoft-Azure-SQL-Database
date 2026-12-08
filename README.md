@@ -321,4 +321,95 @@ Once the API returns the JSON response:
 Save to `` download `` folder 
 
 ## Import data by using an external REST endpoint
-`` coming soon ``
+
+## Step 1: Grant Storage Blob Data Reader
+
+In Azure Portal:
+
+Open Storage Account
+`` sa67622386 ``
+Click:
+``Access Control (IAM)``
+
+Add Role Assignment
+
+Select:
+
+``Storage Blob Data Reader``
+
+Assign Access To
+``Managed Identity``
+Select Member
+
+Choose:
+
+``server1-67622386``
+## Step 2: Connect to Azure SQL Database
+
+Open:
+``Query Editor``
+
+## Step 3: Create Database Scoped Credential
+
+Run:
+``SQL``
+
+    CREATE DATABASE SCOPED CREDENTIAL [https://sa67622386.blob.core.windows.net]
+    WITH IDENTITY = 'Managed Identity';
+    GO
+## Step 4: Create Stored Procedure
+Run:
+``SQL``
+
+    CREATE OR ALTER PROCEDURE dbo.usp_ImportInsert
+    AS
+    BEGIN
+
+    DECLARE @response NVARCHAR(MAX);
+
+    EXEC sp_invoke_external_rest_endpoint
+        @url = 'https://sa67622386.blob.core.windows.net/blob1/ProductCategory.json',
+        @credential = [https://sa67622386.blob.core.windows.net],
+        @response = @response OUTPUT;
+
+    INSERT INTO SalesLT.ProductCategory
+    (
+        ParentProductCategoryID,
+        Name,
+        ModifiedDate
+    )
+    SELECT
+        ParentProductCategoryID,
+        Name,
+        ModifiedDate
+    FROM OPENJSON(@response)
+    WITH
+    (
+        ParentProductCategoryID INT,
+        Name NVARCHAR(50),
+        ModifiedDate DATETIME2
+    );
+
+    END;
+    GO
+
+ ## Step 5: Execute Procedure
+
+Run:
+
+``SQL``
+
+    EXEC dbo.usp_ImportInsert;
+    GO
+
+ ## Step 6: Verify Data
+    SELECT *
+    FROM SalesLT.ProductCategory;
+
+  OR 
+
+    SELECT TOP 20 *
+    FROM SalesLT.ProductCategory
+    ORDER BY ProductCategoryID DESC;
+
+  
