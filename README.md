@@ -344,6 +344,12 @@ Select Member
 Choose:
 
 ``server1-67622386``
+``final``
+
+<img width="1130" height="465" alt="Screenshot 2026-12-08 at 21 35 56" src="https://github.com/user-attachments/assets/da15e537-0692-4f39-8e2b-b595866ec97d" />
+
+
+
 ## Step 2: Connect to Azure SQL Database
 
 Open:
