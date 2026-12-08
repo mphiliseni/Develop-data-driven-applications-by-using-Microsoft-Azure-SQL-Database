@@ -357,7 +357,9 @@ Run:
     CREATE DATABASE SCOPED CREDENTIAL [https://sa67622386.blob.core.windows.net]
     WITH IDENTITY = 'Managed Identity';
     GO
+
 ## Step 4: Create Stored Procedure
+``Edit usp_ProductCategory.sql``
 Run:
 ``SQL``
 
