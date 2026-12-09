@@ -497,3 +497,97 @@ Then:
 
 Open:
 
+	C:\Function\SQLTriggerFunction.cs
+
+
+Locate around line 34.
+
+You should find something similar:
+
+ C#
+
+	[SqlTrigger("[dbo].[TableName]", ConnectionStringSetting = "SqlConnectionString")]
+
+
+Step 6: Modify the SQL Trigger
+
+Update the attribute to point to the required table:
+
+	[SqlTrigger("[SalesLT].[SalesOrderDetail]",
+	ConnectionStringSetting = "SqlConnectionString")]
+
+
+```Save``` the file.
+
+
+## Step 7: Build the Function
+
+Open terminal in:
+
+	C:\Function
+
+Run:
+
+	dotnet build
+
+## Step 8: Publish the Function
+
+Run:
+
+	func azure functionapp publish fn1-67622386
+	
+
+Expected message:
+
+		Deployment successful
+
+
+## Step 9: Validate the Trigger
+
+Connect to db1 and execute:
+
+		INSERT INTO [SalesLT].[SalesOrderDetail]
+		(
+		    [SalesOrderID],
+		    [OrderQty],
+		    [ProductID],
+		    [UnitPrice],
+		    [UnitPriceDiscount],
+		    [rowguid],
+		    [ModifiedDate]
+		)
+		VALUES
+		(
+		    71774,
+		    7,
+		    836,
+		    99.99,
+		    0.00,
+		    NEWID(),
+		    GETDATE()
+		);
+		GO
+
+## Step 10: Verify Function Execution
+
+Navigate to:
+
+		Function App
+   		 → fn1-67622386
+      		  → Monitor
+
+
+## Step 11: Verify the Output File
+
+Navigate:
+
+	Storage Accounts
+    → sa67622386
+        → Containers
+            → blob1
+
+
+Look for:
+
+	test.txt
+			
