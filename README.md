@@ -425,4 +425,75 @@ Run:
     ORDER BY ProductCategoryID DESC;
 
  ## Export data by using an Azure Function
- ``coming soon``
+
+
+ ## Step 1: Enable Change Tracking on the Database
+ open ``db1`` on azure portal
+ New query:
+
+ Run:
+
+    SELECT is_change_tracking_on
+    FROM sys.databases
+    WHERE name = 'db1';
+
+Expected result:
+```1```
+
+## Step 2: Enable Change Tracking on SalesOrderDetail
+
+    ALTER TABLE SalesLT.SalesOrderDetail
+    ENABLE CHANGE_TRACKING
+    WITH (TRACK_COLUMNS_UPDATED = ON);
+    GO
+
+
+Verify:
+
+    SELECT *
+    FROM sys.change_tracking_tables;
+
+## Step 3: Get the SQL Database Connection String
+
+In Azure Portal:
+
+Navigate
+
+         SQL databases
+             → db1
+                 → Connection strings
+
+## Step 4: Add the Connection String to Function App
+
+Navigate:
+
+     Function App
+        → fn1-67622386
+            → Environment variables
+
+Select:
+
+    Application settings
+
+Add:
+
+	 
+|  Name  |  value  |
+| --- | --- |
+| SqlConnectionString| `(db1 connection string)` |
+
+
+Click:
+
+ ``Apply``
+
+
+Then:
+
+``Save``
+
+
+## Step 5: Open the Function Code
+
+Open:
+
