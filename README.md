@@ -234,7 +234,7 @@ Inside your project:
              FROM SalesLT.Product AS p
              INNER JOIN SalesLT.ProductCategory AS pc
                  ON p.ProductCategoryID = pc.ProductCategoryID;
-         END;
+          END;
 
 ## Step 6.5 — Build the database project
 1. Open Database Projects.
@@ -294,7 +294,7 @@ Once your configuration file exists, run:
 
 In the VS Code terminal, execute:          
           
-          dab validate
+    dab validate
 
 ##  Step 7 - Open
 ``` dab-config.json```
